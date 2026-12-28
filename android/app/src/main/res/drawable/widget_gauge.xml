@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SOC gauge arc of the picker preview (widget_small_preview.xml) only. The placed
+     widget draws a bitmap (WidgetGauge.kt): RemoteViews cannot recolour a ProgressBar
+     drawable below API 31. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/progress">
+        <shape
+            android:innerRadiusRatio="2.5"
+            android:shape="ring"
+            android:thickness="10dp"
+            android:useLevel="true">
+            <solid android:color="@color/widget_gauge_ok" />
+            <corners android:radius="5dp" />
+        </shape>
+    </item>
+</layer-list>

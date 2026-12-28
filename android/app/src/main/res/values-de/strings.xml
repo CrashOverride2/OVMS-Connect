@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_strip_label">OVMS Connect – Leiste</string>
+    <string name="widget_mini_label">OVMS Connect – Mini</string>
+    <string name="widget_description">Fahrzeugstatus, Ladestand und Ladeinformationen anzeigen</string>
+    <string name="widget_strip_description">Eine Zeile mit Ladestand und drei Werten deiner Wahl</string>
+    <string name="widget_mini_description">Ladestand und ein Wert deiner Wahl, in einer Zelle</string>
+    <string name="widget_no_data">Keine Daten</string>
+    <string name="widget_charging">Lädt</string>
+    <string name="widget_idle">Bereit</string>
+    <string name="widget_time_to_full">bis voll</string>
+    <string name="widget_range">Reichweite</string>
+    <string name="widget_battery">Batterie</string>
+    <string name="widget_power">Leistung</string>
+    <string name="widget_odometer">Kilometerstand</string>
+    <string name="widget_12v">12 V</string>
+    <string name="widget_cabin">Innenraum</string>
+    <string name="widget_outside">außen</string>
+    <string name="widget_doors">Türen</string>
+    <string name="widget_limit">Limit</string>
+    <string name="widget_locked">Verriegelt</string>
+    <string name="widget_unlocked">Entriegelt</string>
+
+    <string name="widget_config_title">Widget einrichten</string>
+    <string name="widget_config_subtitle">Wähle das Fahrzeug und was dieses Widget anzeigt.</string>
+    <string name="widget_config_confirm">Widget hinzufügen</string>
+    <string name="widget_config_save">Speichern</string>
+    <string name="widget_config_select_prompt">Bitte ein Fahrzeug auswählen</string>
+    <string name="widget_config_no_vehicles">Keine Fahrzeuge eingerichtet. Bitte zuerst die App öffnen.</string>
+    <string name="widget_config_load_error">Fahrzeugliste konnte nicht geladen werden</string>
+    <string name="widget_config_vehicle">Fahrzeug</string>
+    <string name="widget_config_field1">Erster Wert</string>
+    <string name="widget_config_field2">Zweiter Wert</string>
+    <string name="widget_config_field3">Dritter Wert</string>
+    <string name="widget_config_soc_style">Anzeige des Ladestands</string>
+    <string name="widget_config_range_variant">Reichweite</string>
+    <string name="widget_config_theme">Design</string>
+    <string name="widget_config_opacity">Deckkraft des Hintergrunds</string>
+    <string name="widget_config_accent">Akzentfarbe</string>
+    <string name="widget_config_tap">Antippen öffnet</string>
+
+    <string-array name="widget_field_labels">
+        <item>Reichweite oder Zeit bis voll</item>
+        <item>Reichweite</item>
+        <item>Zeit bis voll</item>
+        <item>Batterietemperatur</item>
+        <item>Ladeleistung</item>
+        <item>Kilometerstand</item>
+        <item>12-V-Batterie</item>
+        <item>Innenraumtemperatur</item>
+        <item>Außentemperatur</item>
+        <item>Türverriegelung</item>
+        <item>Ladelimit</item>
+        <item>Keiner</item>
+    </string-array>
+    <string-array name="widget_theme_labels">
+        <item>Dunkel</item>
+        <item>Hell</item>
+        <item>System</item>
+        <item>App-Design</item>
+    </string-array>
+    <string-array name="widget_opacity_labels">
+        <item>100 %</item>
+        <item>75 %</item>
+        <item>50 %</item>
+        <item>25 %</item>
+        <item>0 % (durchsichtig)</item>
+    </string-array>
+    <string-array name="widget_accent_labels">
+        <item>Nach Ladestand</item>
+        <item>Akzent der App</item>
+        <item>Fahrzeugfarbe</item>
+        <item>Blau</item>
+        <item>Cyan</item>
+        <item>Grün</item>
+        <item>Orange</item>
+        <item>Rot</item>
+        <item>Lila</item>
+        <item>Pink</item>
+    </string-array>
+    <string-array name="widget_soc_style_labels">
+        <item>Automatisch</item>
+        <item>Bogen</item>
+        <item>Ring</item>
+        <item>Balken</item>
+        <item>Nur Zahl</item>
+    </string-array>
+    <string-array name="widget_range_variant_labels">
+        <item>Geschätzt</item>
+        <item>Ideal</item>
+    </string-array>
+    <string-array name="widget_tap_labels">
+        <item>Übersicht</item>
+        <item>Fahrzeug</item>
+        <item>Karte</item>
+        <item>Laden</item>
+        <item>Batterie</item>
+        <item>Klimaplaner</item>
+        <item>Fahrten</item>
+        <item>Ladeprotokolle</item>
+    </string-array>
+
+    <!-- Widget footer: relative time of the last successful update -->
+    <string name="widget_last_update_now">Gerade eben</string>
+    <string name="widget_last_update_minutes">vor %1$d min</string>
+    <string name="widget_last_update_hours">vor %1$d Std.</string>
+    <string name="widget_last_update_days">vor %1$d Tagen</string>
+</resources>

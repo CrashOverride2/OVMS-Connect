@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small home screen widget. Texts and (dark theme) colours are placeholders that
+     OVMSWidgetProvider replaces.
+
+     Background and gauge are ImageViews: RemoteViews cannot retint a background or a
+     ProgressBar below API 31, and colours are a per-widget choice. The track is a static
+     drawable; the fill is a white bitmap tinted through setColorFilter.
+
+     UseAppTint is ignored: app:tint is AppCompat's, which a launcher inflating RemoteViews
+     lacks. The android:tint values only show before the first update.
+
+     Slots: field1 under the SOC number, field2 and field3 in the bottom row.
+
+     Sizes and top margins are for a cell of about 142 dp; on API 31+ the provider fits them to
+     the real one (applyGeometry). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UseAppTint"
+    android:id="@+id/widget_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_background_shape"
+        android:tint="@color/widget_background_dark"
+        android:contentDescription="@null" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <!-- Header Row: Vehicle ID (left) and Charging Status (right) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/widget_vehicle_id"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="Vehicle"
+                android:textColor="@color/widget_text_tertiary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/widget_charging_icon"
+                android:layout_width="11dp"
+                android:layout_height="11dp"
+                android:src="@drawable/ic_widget_power"
+                android:tint="@color/widget_gauge_ok"
+                android:visibility="gone"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:id="@+id/widget_charging_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:text="@string/widget_charging"
+                android:textColor="@color/widget_gauge_ok"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- SOC Gauge -->
+        <FrameLayout
+            android:id="@+id/widget_gauge_box"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_marginTop="4dp"
+            android:layout_gravity="center_horizontal">
+
+            <ImageView
+                android:id="@+id/widget_gauge_track"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                android:src="@drawable/widget_track_arc"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/widget_gauge_fill"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                android:contentDescription="@null" />
+
+            <!-- SOC and field1 (centered) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/widget_soc_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="75%"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <!-- The "bar" SOC style; the ring/arc ImageViews above are hidden then. -->
+                <FrameLayout
+                    android:id="@+id/widget_bar"
+                    android:layout_width="64dp"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="2dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/widget_bar_track"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_track_bar"
+                        android:contentDescription="@null" />
+
+                    <ImageView
+                        android:id="@+id/widget_bar_fill"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="fitXY"
+                        android:contentDescription="@null" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:id="@+id/widget_field1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:id="@+id/widget_field1_icon"
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:src="@drawable/ic_widget_range"
+                        android:tint="@color/widget_accent_info"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:id="@+id/widget_field1_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="2dp"
+                        android:maxLines="1"
+                        android:text="107 km"
+                        android:textColor="@color/widget_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- The negative margin below tucks the bottom row under the open foot of the 240° arc.
+             A full ring has none, so the provider shows this spacer for it. -->
+        <FrameLayout
+            android:id="@+id/widget_ring_spacer"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:visibility="gone" />
+
+        <!-- Bottom Info Row: field2 (left) and field3 (right) -->
+        <LinearLayout
+            android:id="@+id/widget_bottom_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-4dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <LinearLayout
+                android:id="@+id/widget_field2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/widget_field2_icon"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:src="@drawable/ic_widget_temperature"
+                    android:tint="@color/widget_gauge_warn"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    android:id="@+id/widget_field2_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:maxLines="1"
+                    android:text="24.5°C"
+                    android:textColor="@color/widget_text_tertiary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/widget_field3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/widget_field3_icon"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:src="@drawable/ic_widget_power"
+                    android:tint="@color/widget_gauge_ok"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    android:id="@+id/widget_field3_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:maxLines="1"
+                    android:text="11.0 kW"
+                    android:textColor="@color/widget_text_tertiary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

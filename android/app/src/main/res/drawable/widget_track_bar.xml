@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unfilled track of the SOC bar; see widget_track_ring.xml. The radius is clamped to
+     half the height, giving a pill at every bar height. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/widget_gauge_track_neutral" />
+    <corners android:radius="8dp" />
+</shape>

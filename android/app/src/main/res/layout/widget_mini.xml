@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1×1 mini widget (OVMSMiniWidgetProvider). widget_small.xml explains why the background
+     and the gauge are ImageViews filled at update time.
+
+     The gauge with the SOC number and the charging bolt inside, field1 under it. No room for
+     the vehicle id or field2/field3; the configuration activity hides those.
+
+     Cell sizes vary by launcher and grid: the gauge box takes the height the value line
+     leaves, and the provider sets the text sizes (API 31+: icon and bar sizes too) from the
+     size the launcher reports (WidgetGeometry). The sizes here are the fallback if it reports none. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UseAppTint"
+    android:id="@+id/widget_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_background_shape"
+        android:tint="@color/widget_background_dark"
+        android:contentDescription="@null" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="8dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/widget_gauge_track"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:src="@drawable/widget_track_ring"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/widget_gauge_fill"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:contentDescription="@null" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/widget_soc_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="75%"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <!-- The "bar" SOC style; the ring/arc ImageViews above are hidden then. -->
+                <FrameLayout
+                    android:id="@+id/widget_bar"
+                    android:layout_width="40dp"
+                    android:layout_height="4dp"
+                    android:layout_marginTop="2dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/widget_bar_track"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/widget_track_bar"
+                        android:contentDescription="@null" />
+
+                    <ImageView
+                        android:id="@+id/widget_bar_fill"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="fitXY"
+                        android:contentDescription="@null" />
+                </FrameLayout>
+
+                <ImageView
+                    android:id="@+id/widget_charging_icon"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:src="@drawable/ic_widget_power"
+                    android:tint="@color/widget_gauge_ok"
+                    android:visibility="gone"
+                    android:contentDescription="@null" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/widget_field1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/widget_field1_icon"
+                android:layout_width="9dp"
+                android:layout_height="9dp"
+                android:src="@drawable/ic_widget_range"
+                android:tint="@color/widget_accent_info"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:id="@+id/widget_field1_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:maxLines="1"
+                android:text="280 km"
+                android:textColor="@color/widget_text_secondary"
+                android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

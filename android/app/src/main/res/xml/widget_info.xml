@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- targetCellHeight is 1: the small layout fits itself to the cell. minHeight and
+     minResizeHeight stay below the shortest cell in use (some 110dp on a Pixel with six rows), or
+     the launcher forces two rows.
+
+     previewLayout is a wrap_content copy: the match_parent runtime layout would fill the whole
+     picker pane. previewImage is the fallback below API 31.
+
+     widgetFeatures="reconfigurable" (API 28+, ignored before) lets the user reopen the
+     configuration activity from the placed widget. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="90dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="1"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="90dp"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/widget_small"
+    android:configure="com.CrashOverride.OVMS.OVMSWidgetConfigActivity"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable"
+    android:previewLayout="@layout/widget_small_preview"
+    android:previewImage="@mipmap/ic_launcher"
+    android:description="@string/widget_description" />

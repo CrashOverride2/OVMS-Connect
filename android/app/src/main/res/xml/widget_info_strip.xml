@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The 4×1 strip widget (OVMSStripWidgetProvider). Same configuration activity and options as the
+     small/medium widget; the renderer recognises it by its provider.
+
+     minWidth is four cells by the launcher formula (70 × n − 30), minHeight one; the row is centred,
+     so a taller resize only adds margin. previewLayout: see widget_info.xml. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="40dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="40dp"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/widget_strip"
+    android:configure="com.CrashOverride.OVMS.OVMSWidgetConfigActivity"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable"
+    android:previewLayout="@layout/widget_strip_preview"
+    android:previewImage="@mipmap/ic_launcher"
+    android:description="@string/widget_strip_description" />

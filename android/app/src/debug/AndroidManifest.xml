@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Lets the Flutter tool reach the running app (hot reload, breakpoints). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+</manifest>

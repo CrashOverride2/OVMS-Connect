@@ -1,0 +1,23 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  # `flutter analyze` walks the whole project directory, so package sources
+  # unpacked below build/ and generated files would drown the real findings.
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+  language:
+    strict-casts: true
+
+linter:
+  rules:
+    # A future nobody awaits loses its errors: say `unawaited(...)` where it is
+    # meant. Subscriptions and sinks must be cancelled and closed.
+    unawaited_futures: true
+    cancel_subscriptions: true
+    close_sinks: true

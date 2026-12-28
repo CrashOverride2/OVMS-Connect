@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unfilled track of the SOC gauge: a full ring. Same grey in every theme, so static;
+     WidgetGauge.kt draws only the fill. The stroke must stay a tenth of the box
+     (WidgetGauge.STROKE_RATIO) or the fill leaves the track. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:strokeColor="@color/widget_gauge_track_neutral"
+        android:strokeWidth="9.6"
+        android:pathData="M48,4.8a43.2,43.2 0 1,1 0,86.4a43.2,43.2 0 1,1 0,-86.4" />
+</vector>

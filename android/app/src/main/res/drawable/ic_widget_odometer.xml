@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Odometer: a speedometer dial. White; the renderer tints it (setColorFilter). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,4A10,10 0 0,0 2,14H4.5A7.5,7.5 0 0,1 19.5,14H22A10,10 0 0,0 12,4Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11,14.5L15.5,8.5 16.7,9.4 13.2,15.6A1.5,1.5 0 0,1 11,14.5Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M4,17h16v2H4z" />
+</vector>

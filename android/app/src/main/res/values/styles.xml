@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Window theme while the process starts, OS Dark Mode off. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <!-- windowFullscreen and windowDrawsSystemBarBackgrounds are left out: ignored from API 35
+             on (always edge-to-edge). The app asks for edge-to-edge in main(). -->
+        <!-- Splash; removed when the Flutter engine draws its first frame. -->
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <!-- Both items are newer than minSdk 25; older systems ignore them. -->
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">shortEdges</item>
+    </style>
+    <!-- Window theme once the process runs: the colour behind the Flutter UI, during its
+         initialization and after. -->
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+    <!-- Theme of the widget configuration activity (light); values-night/styles.xml has the dark
+         parent. The layout must take every colour from here: a hardcoded background makes the
+         themed list rows unreadable. -->
+    <style name="WidgetConfigTheme" parent="@android:style/Theme.Material.Light.Dialog">
+        <item name="android:colorAccent">@color/widget_config_accent</item>
+    </style>
+</resources>

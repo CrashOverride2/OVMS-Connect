@@ -1,0 +1,198 @@
+name: ovms_connect
+description: An up to date App for OMVS written in Flutter
+publish_to: 'none'
+
+version: 2.4.3+113
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # Material outside the SDK; `package:flutter/material.dart` is deprecated and
+  # its types are not interchangeable with these.
+  material_ui: ^1.14.0
+  mqtt5_client: ^5.0.0
+  sqflite: ^2.4.2
+  provider: ^6.1.5
+  shared_preferences: ^2.5.3
+  # 2.5.2 or later: 2.5.0 and 2.5.1 ship no R8 rules for their JNI calls into
+  # Kotlin, so R8 renames kotlin.coroutines.Continuation and every call fails
+  # with NoSuchMethodError, in release builds only (flutter/flutter#194649).
+  # Check any upgrade with a release build on a device.
+  shared_preferences_android: ^2.5.2
+  intl: ^0.20.2
+  uuid: ^4.5.1
+  cupertino_icons: ^2.0.0
+  latlong2: ^0.10.1
+  fl_chart: ^1.0.0
+  geolocator: ^14.0.2
+  # 1.5.0 for AbortableRequest (cancelling a module file download).
+  http: ^1.5.0
+  firebase_core: ^5.0.0
+  firebase_messaging: ^17.0.0
+  flutter_local_notifications: ^23.0.4
+  app_links: ^7.0.0
+  url_launcher: ^6.3.1
+  cached_network_image: ^4.0.4
+  flutter_cache_manager: ^3.3.1
+  package_info_plus: ^10.0.0
+  share_plus: ^13.0.0
+  # Archives are read directly and served to MapLibre Native over a loopback
+  # socket; PmTilesLoopbackServer says why not the native `pmtiles://` protocol.
+  pmtiles: ^2.2.0
+  image_picker: ^1.2.3
+  passkeys: ^2.17.4
+  html: ^0.15.6
+  home_widget: ^0.11.0
+  path_provider: ^2.1.6
+  path: ^1.9.1
+  archive: ^4.0.7
+  # Not file_picker: its win32 dependency conflicts with win32 6.x.
+  # file_selector's Windows backend is a native plugin without win32 in Dart.
+  file_selector: ^1.1.0
+  # Not the `unifiedpush` umbrella: it pulls in unifiedpush_linux and with it
+  # webcrypto, which builds an unused BoringSSL into every mobile build and whose
+  # unconditional `apply plugin: 'kotlin-android'` blocks android.builtInKotlin
+  # under AGP 9. lib/core/services/unified_push.dart replaces its forwarders.
+  # Pinned exactly: OvmsUnifiedPushService.kt depends on plugin internals
+  # (Plugin.count, the OWN/replay handshake of Plugin.calls, the service's
+  # action). Re-read Plugin.kt and UnifiedPushService.kt before every upgrade.
+  unifiedpush_android: 3.5.1
+  unifiedpush_platform_interface: ^4.0.0
+  web_socket_channel: ^3.0.0
+  # The app's only map stack: native MapLibre GL.
+  maplibre: ^0.3.5
+  wakelock_plus: ^1.7.0
+  # 11.x requires compileSdk 37.
+  flutter_secure_storage: ^11.0.0
+  # MD5/HMAC-MD5 for the OVMS V2 handshake. Not a security choice: V2 servers
+  # speak only scheme 0, defined with HMAC-MD5 and RC4 (see
+  # services/v2/ovms_v2_crypto.dart). Transitive anyway; named because imported.
+  crypto: ^3.0.0
+  # The device model shown beside a configuration backup on the server.
+  # Transitive anyway; named because imported.
+  device_info_plus: ^13.0.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints:
+  # Transitive via flutter_test; named because ovms_command_channel_test imports
+  # it.
+  fake_async: any
+  # Tests that construct OvmsDataProvider need a Firebase app (NotificationService
+  # resolves FirebaseMessaging.instance in a field initializer).
+  # test/support/firebase_mocks.dart replaces these platform interfaces, as
+  # firebase_core uses Pigeon and has no method channel to intercept.
+  firebase_core_platform_interface: any
+  firebase_messaging_platform_interface: any
+  plugin_platform_interface: any
+  # Transitive via shared_preferences; named because console_favorites_test
+  # substitutes a store whose writes wait on a Completer.
+  shared_preferences_platform_interface: any
+  # Generators, run by hand (`dart run flutter_native_splash:create`,
+  # `dart run flutter_launcher_icons`); their output is checked in and the app
+  # imports neither.
+  flutter_native_splash: ^2.4.6
+  flutter_launcher_icons: ^0.14.4
+
+dependency_overrides:
+  # Without this the solver settles on proj4dart 2.1.0 and downgrades mgrs_dart to
+  # 2.x and unicode to 0.3.x. Reached via maplibre -> geobase.
+  proj4dart: ^3.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/docs/
+    # Do not list `assets/images/` itself: only what Dart code loads belongs in
+    # the app. The launcher icon and splash sources are in tool/branding/.
+    # `branding/` is the launcher artwork on black, cut from icon_foreground.png
+    # for the welcome screen's 88 dp circle at 3x; regenerate it when the icon
+    # changes.
+    - assets/images/branding/
+    - assets/images/vehicles/defaults/
+    - assets/images/vehicles/ampera_volt/
+    - assets/images/vehicles/ampera_volt/overlays/
+    - assets/images/vehicles/bmw_i3/
+    - assets/images/vehicles/boltev/
+    - assets/images/vehicles/boltev/overlays/
+    - assets/images/vehicles/edeliver3/
+    - assets/images/vehicles/energica/
+    - assets/images/vehicles/env200/
+    - assets/images/vehicles/fiat500/
+    - assets/images/vehicles/imiev/
+    - assets/images/vehicles/imiev/overlays/
+    - assets/images/vehicles/ioniq/
+    - assets/images/vehicles/kangoo/
+    - assets/images/vehicles/kangoo/overlays/
+    - assets/images/vehicles/kiaev6/
+    - assets/images/vehicles/kianiro/
+    - assets/images/vehicles/kiasoul/
+    - assets/images/vehicles/kona/
+    - assets/images/vehicles/leaf/
+    - assets/images/vehicles/leaf/overlays/
+    - assets/images/vehicles/leaf2/
+    - assets/images/vehicles/leaf2/overlays/
+    - assets/images/vehicles/mzgs/
+    - assets/images/vehicles/mzgs/overlays/
+    - assets/images/vehicles/niu_gt_evo/
+    - assets/images/vehicles/niu_gt_evo/overlays/
+    - assets/images/vehicles/roadster/
+    - assets/images/vehicles/roadster/overlays/
+    - assets/images/vehicles/smarted/
+    - assets/images/vehicles/smarted/overlays/
+    - assets/images/vehicles/smarteq/
+    - assets/images/vehicles/smarteq/overlays/
+    - assets/images/vehicles/thinkcity/
+    - assets/images/vehicles/twizy/
+    - assets/images/vehicles/twizy/overlays/
+    - assets/images/vehicles/twingo_ze/
+    - assets/images/vehicles/twingo_ze/overlays/
+    - assets/images/vehicles/vwup/
+    - assets/images/vehicles/vwup/overlays/
+    - assets/images/vehicles/zoe/
+    - assets/images/vehicles/zoe/overlays/
+    - assets/vehicle_configs/
+    - assets/styles/
+
+  fonts:
+    - family: RobotoMono
+      fonts:
+        - asset: assets/fonts/RobotoMono-Regular.ttf
+        - asset: assets/fonts/RobotoMono-Bold.ttf
+          weight: 700
+    - family: DroidSansMono
+      fonts:
+        - asset: assets/fonts/DroidSansMono.ttf
+    # A static instance of the Material Symbols Rounded variable font at the axis
+    # values the app renders (FILL=0, GRAD=0, opsz=24, wght=400): 1.5 MB instead
+    # of 13.8 MB, same 3972 glyphs and metrics.
+    # Regenerate with tool/instance_material_symbols_font.py.
+    - family: MaterialSymbols
+      fonts:
+        - asset: assets/fonts/MaterialSymbolsRounded-Regular.ttf
+
+flutter_native_splash:
+  color: "#000000"
+  color_dark: "#000000"
+  image: tool/branding/splash.png
+  image_dark: tool/branding/splash.png
+  fullscreen: true
+  android_12:
+    image: tool/branding/icon_foreground.png
+    color: "#000000"
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "tool/branding/icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: "tool/branding/icon_foreground.png"

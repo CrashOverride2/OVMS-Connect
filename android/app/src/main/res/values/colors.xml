@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#000000</color>
+
+    <!-- Widget configuration dialog, light mode; values-night/colors.xml has the dark values, as the
+         activity follows the system day/night setting. Never hardcode a colour in widget_config.xml. -->
+    <color name="widget_config_accent">#0E7490</color>
+    <color name="widget_config_on_accent">#FFFFFF</color>
+
+    <!-- Home screen widget palettes: the source for WidgetPalette.kt (dark and light themes, accent
+         presets) and for the static layouts.
+
+         No values-night counterpart for any widget_* palette colour: the palette is a per-widget
+         option the renderer resolves, and a night override would make "dark" and "light" follow the system.
+
+         Keep the dark gauge colours and the accent presets in step with
+         ios/OVMSWidget/WidgetPalette.swift. -->
+    <color name="widget_gauge_ok">#39FF14</color>
+    <color name="widget_gauge_warn">#FFA500</color>
+    <color name="widget_gauge_low">#FF0000</color>
+    <color name="widget_gauge_track">#3A3A3A</color>
+    <color name="widget_accent_info">#00D9FF</color>
+    <color name="widget_background_dark">#242424</color>
+    <color name="widget_text_primary">#FFFFFF</color>
+    <color name="widget_text_secondary">#BBBBBB</color>
+    <color name="widget_text_tertiary">#999999</color>
+    <color name="widget_text_quaternary">#666666</color>
+
+    <!-- Light theme. The neon gauge colours lack contrast on a light surface, so these are darker;
+         the same as WidgetThemeColors.light in ios/OVMSWidget/WidgetPalette.swift. -->
+    <color name="widget_background_light">#F7F7FA</color>
+    <color name="widget_light_text_primary">#1C1C1E</color>
+    <color name="widget_light_text_secondary">#6C6C70</color>
+    <color name="widget_light_text_tertiary">#8E8E93</color>
+    <color name="widget_light_text_quaternary">#AEAEB2</color>
+    <color name="widget_light_accent_info">#007AFF</color>
+    <color name="widget_light_gauge_ok">#248A3D</color>
+    <color name="widget_light_gauge_warn">#C93400</color>
+    <color name="widget_light_gauge_low">#D70015</color>
+
+    <!-- The gauge's unfilled track: neutral grey at ~30 % alpha, legible on every theme. -->
+    <color name="widget_gauge_track_neutral">#4D8E8E93</color>
+
+    <!-- "app" accent when the app has not exported a palette. -->
+    <color name="widget_accent_app_fallback">#00D9FF</color>
+
+    <!-- Accent presets, by option id (arrays.xml, widget_accent_ids). -->
+    <color name="widget_accent_blue">#2196F3</color>
+    <color name="widget_accent_cyan">#00D9FF</color>
+    <color name="widget_accent_green">#39FF14</color>
+    <color name="widget_accent_orange">#FFA500</color>
+    <color name="widget_accent_red">#FF3B30</color>
+    <color name="widget_accent_purple">#AF52DE</color>
+    <color name="widget_accent_pink">#FF2D55</color>
+</resources>

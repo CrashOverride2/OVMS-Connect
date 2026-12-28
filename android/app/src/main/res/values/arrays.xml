@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Option ids of the per-widget settings, in the order of the configuration form. Persisted
+     values (WidgetOptions.kt) shared with the iOS widget and the app: never translate or rename.
+     The label arrays in strings.xml must match in length and order. The default is set in
+     WidgetOptions, not by the first entry. -->
+<resources>
+    <string-array name="widget_field_ids" translatable="false">
+        <item>range_auto</item>
+        <item>range</item>
+        <item>time_to_full</item>
+        <item>battery_temp</item>
+        <item>charge_power</item>
+        <item>odometer</item>
+        <item>voltage_12v</item>
+        <item>cabin_temp</item>
+        <item>ambient_temp</item>
+        <item>lock_state</item>
+        <item>charge_limit</item>
+        <item>none</item>
+    </string-array>
+
+    <string-array name="widget_theme_ids" translatable="false">
+        <item>dark</item>
+        <item>light</item>
+        <item>system</item>
+        <item>app</item>
+    </string-array>
+
+    <string-array name="widget_opacity_ids" translatable="false">
+        <item>100</item>
+        <item>75</item>
+        <item>50</item>
+        <item>25</item>
+        <item>0</item>
+    </string-array>
+
+    <string-array name="widget_accent_ids" translatable="false">
+        <item>soc</item>
+        <item>app</item>
+        <item>vehicle</item>
+        <item>blue</item>
+        <item>cyan</item>
+        <item>green</item>
+        <item>orange</item>
+        <item>red</item>
+        <item>purple</item>
+        <item>pink</item>
+    </string-array>
+
+    <string-array name="widget_soc_style_ids" translatable="false">
+        <item>auto</item>
+        <item>arc</item>
+        <item>ring</item>
+        <item>bar</item>
+        <item>number</item>
+    </string-array>
+
+    <string-array name="widget_range_variant_ids" translatable="false">
+        <item>estimated</item>
+        <item>ideal</item>
+    </string-array>
+
+    <string-array name="widget_tap_ids" translatable="false">
+        <item>overview</item>
+        <item>vehicle</item>
+        <item>map</item>
+        <item>charging</item>
+        <item>battery</item>
+        <item>climate</item>
+        <item>trips</item>
+        <item>charge_logs</item>
+    </string-array>
+</resources>

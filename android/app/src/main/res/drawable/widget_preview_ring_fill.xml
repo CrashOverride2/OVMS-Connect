@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mini widget's SOC ring at 75 % in the picker preview, which has no runtime
+     bitmap. Same geometry as widget_track_ring. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:strokeColor="@color/widget_gauge_ok"
+        android:strokeWidth="9.6"
+        android:strokeLineCap="round"
+        android:pathData="M48,4.8A43.2,43.2 0 1,1 4.8,48" />
+</vector>

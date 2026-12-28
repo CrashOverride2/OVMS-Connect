@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runtime widget background, white in an ImageView so the renderer can set colour
+     (setColorFilter) and opacity (setImageAlpha): RemoteViews cannot retint a view
+     background below API 31. The picker previews use widget_background.xml. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FFFFFFFF" />
+    <corners android:radius="16dp" />
+</shape>

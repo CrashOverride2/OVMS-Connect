@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fill of the strip widget's SOC bar in the picker preview, which has no runtime bitmap. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/widget_gauge_ok" />
+    <corners android:radius="2dp" />
+</shape>

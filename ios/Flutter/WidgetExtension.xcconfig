@@ -1,0 +1,4 @@
+// Gives the widget extension the app's version (FLUTTER_BUILD_NAME / FLUTTER_BUILD_NUMBER, used
+// by MARKETING_VERSION / CURRENT_PROJECT_VERSION): App Store Connect rejects an embedded bundle
+// whose version differs. Every `flutter build` rewrites Generated.xcconfig.
+#include "Generated.xcconfig"

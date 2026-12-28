@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand name, the same in every language. -->
+    <string name="app_name" translatable="false">OVMS Connect</string>
+    <string name="widget_strip_label">OVMS Connect – strip</string>
+    <string name="widget_mini_label">OVMS Connect – mini</string>
+    <string name="widget_description">View your vehicle status, battery level, and charging information</string>
+    <string name="widget_strip_description">One row with the state of charge and three values of your choice</string>
+    <string name="widget_mini_description">State of charge and one value of your choice, in one cell</string>
+    <string name="widget_no_data">No Data</string>
+    <string name="widget_charging">Charging</string>
+    <string name="widget_idle">Idle</string>
+    <string name="widget_time_to_full">to full</string>
+    <string name="widget_range">range</string>
+    <string name="widget_battery">battery</string>
+    <string name="widget_power">power</string>
+    <string name="widget_odometer">odometer</string>
+    <string name="widget_12v">12 V</string>
+    <string name="widget_cabin">cabin</string>
+    <string name="widget_outside">outside</string>
+    <string name="widget_doors">doors</string>
+    <string name="widget_limit">limit</string>
+    <string name="widget_locked">Locked</string>
+    <string name="widget_unlocked">Unlocked</string>
+
+    <!-- Widget configuration activity -->
+    <string name="widget_config_title">Configure Widget</string>
+    <string name="widget_config_subtitle">Choose the vehicle and what this widget shows.</string>
+    <string name="widget_config_confirm">Add Widget</string>
+    <string name="widget_config_save">Save</string>
+    <string name="widget_config_select_prompt">Please select a vehicle</string>
+    <string name="widget_config_no_vehicles">No vehicles configured. Please open the app first.</string>
+    <string name="widget_config_load_error">Could not load the vehicle list</string>
+    <string name="widget_config_vehicle">Vehicle</string>
+    <string name="widget_config_field1">First value</string>
+    <string name="widget_config_field2">Second value</string>
+    <string name="widget_config_field3">Third value</string>
+    <string name="widget_config_soc_style">State of charge display</string>
+    <string name="widget_config_range_variant">Range</string>
+    <string name="widget_config_theme">Theme</string>
+    <string name="widget_config_opacity">Background opacity</string>
+    <string name="widget_config_accent">Accent color</string>
+    <string name="widget_config_tap">On tap, open</string>
+
+    <!-- Labels of the option lists, in the length and order of the id arrays in arrays.xml. -->
+    <string-array name="widget_field_labels">
+        <item>Range or time to full</item>
+        <item>Range</item>
+        <item>Time to full</item>
+        <item>Battery temperature</item>
+        <item>Charging power</item>
+        <item>Odometer</item>
+        <item>12 V battery</item>
+        <item>Cabin temperature</item>
+        <item>Outside temperature</item>
+        <item>Door locks</item>
+        <item>Charge limit</item>
+        <item>None</item>
+    </string-array>
+    <string-array name="widget_theme_labels">
+        <item>Dark</item>
+        <item>Light</item>
+        <item>System</item>
+        <item>App theme</item>
+    </string-array>
+    <string-array name="widget_opacity_labels">
+        <item>100%</item>
+        <item>75%</item>
+        <item>50%</item>
+        <item>25%</item>
+        <item>0% (transparent)</item>
+    </string-array>
+    <string-array name="widget_accent_labels">
+        <item>By state of charge</item>
+        <item>App accent</item>
+        <item>Vehicle color</item>
+        <item>Blue</item>
+        <item>Cyan</item>
+        <item>Green</item>
+        <item>Orange</item>
+        <item>Red</item>
+        <item>Purple</item>
+        <item>Pink</item>
+    </string-array>
+    <string-array name="widget_soc_style_labels">
+        <item>Automatic</item>
+        <item>Arc</item>
+        <item>Ring</item>
+        <item>Bar</item>
+        <item>Number only</item>
+    </string-array>
+    <string-array name="widget_range_variant_labels">
+        <item>Estimated</item>
+        <item>Ideal</item>
+    </string-array>
+    <string-array name="widget_tap_labels">
+        <item>Overview</item>
+        <item>Vehicle</item>
+        <item>Map</item>
+        <item>Charging</item>
+        <item>Battery</item>
+        <item>Climate scheduler</item>
+        <item>Trips</item>
+        <item>Charge logs</item>
+    </string-array>
+
+    <!-- Widget footer: relative time of the last successful update -->
+    <string name="widget_last_update_now">Just now</string>
+    <string name="widget_last_update_minutes">%1$dm ago</string>
+    <string name="widget_last_update_hours">%1$dh ago</string>
+    <string name="widget_last_update_days">%1$dd ago</string>
+</resources>

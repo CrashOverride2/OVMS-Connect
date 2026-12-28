@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 12 V battery: a battery block with its terminals. White; the renderer tints it (setColorFilter). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5,5h4v2H5zM15,5h4v2h-4z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M2,7h20v13H2zM6,12.5h4V14H6zM15.25,10.5h1.5v2.25h2.25v1.5h-2.25v2.25h-1.5v-2.25H13v-1.5h2.25z" />
+</vector>

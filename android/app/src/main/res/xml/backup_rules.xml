@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto Backup rules for Android 11 and below (API 30-). Keep in sync with
+     data_extraction_rules.xml (API 31+), which gives the reasons.
+
+     The flutter_secure_storage files are undecryptable once restored (the Keystore master key
+     never leaves the device). ovms_widget_credentials.xml is the widget's plaintext copy of the
+     API key (WidgetCredentialStore.kt). Excluded from `adb backup` output too. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration.xml" />
+    <exclude domain="sharedpref" path="ovms_widget_credentials.xml" />
+</full-backup-content>

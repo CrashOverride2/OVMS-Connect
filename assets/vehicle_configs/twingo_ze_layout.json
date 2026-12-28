@@ -1,0 +1,129 @@
+{
+  "capabilities": {
+    "hasTpms": false,
+    "hasDoors": true,
+    "hasHood": false,
+    "hasTrunk": false,
+    "hasChargePort": false,
+    "hasHeadlights": false
+  },
+  "chargeStateOverlay": {
+    "xPercent": 0.5,
+    "yPercent": 0.5,
+    "mqttTopic": "v/c/state",
+    "isFullSize": true,
+    "visibilityTopics": [
+      "v/d/cp"
+    ],
+    "imagePathMap": {
+      "charging": "chargeport_orange.png",
+      "done": "chargeport_green.png",
+      "stopped": "chargeport_red.png"
+    }
+  },
+   "dataPoints": [
+    {
+      "id": "f5d62a3e-23b2-4c42-b066-5629d50869ca",
+      "xPercent": 0.0,
+      "yPercent": 0.0,
+      "label": "Ambient",
+      "mqttTopic": "v/e/temp",
+      "iconCodepoint": "e406",
+      "unit": "°C"
+    },
+    {
+      "id": "76d7531a-561c-4ec3-9ad3-d2853be15153",
+      "xPercent": 0.3077136479591842,
+      "yPercent": 0.6900838603670658,
+      "label": "Motor",
+      "mqttTopic": "v/m/temp",
+      "iconCodepoint": "f842",
+      "unit": "°C"
+    },
+    {
+      "id": "fa49968e-9f7b-4932-a87d-f690d7892b54",
+      "xPercent": 0.5352936662946438,
+      "yPercent": 0.6912170936082683,
+      "label": "PEM",
+      "mqttTopic": "v/i/temp",
+      "iconCodepoint": "e322",
+      "unit": "°C"
+    },
+    {
+      "id": "5041ce46-f68e-482f-b4b2-246522535a0f",
+      "xPercent": 0.4038576543898809,
+      "yPercent": 0.5308650217899645,
+      "label": "Cabin",
+      "mqttTopic": "v/e/cabintemp",
+      "iconCodepoint": "e531",
+      "unit": "°C"
+    },
+    {
+      "id": "37712114-646c-46c5-bfaf-7c40ef60f7bd",
+      "xPercent": 0.3939547127444728,
+      "yPercent": 0.608031661883501,
+      "label": "Battery",
+      "mqttTopic": "v/b/temp",
+      "iconCodepoint": "f305",
+      "unit": "°C"
+    },
+    {
+      "id": "9877eb23-7b49-4a0b-9612-d48b0ef03eaa",
+      "xPercent": 0.4031392830569727,
+      "yPercent": 0.19682384672619138,
+      "label": "Water",
+      "mqttTopic": "xrt32/bat/cooling/temp",
+      "iconCodepoint": "0xe01d",
+      "unit": "°C",
+      "widthPercent": 0.2,
+      "heightPercent": 0.1,
+      "fontSize": 12.0
+    }
+  ],
+  "statefulIconPoints": [
+    {
+      "xPercent": 0.5,
+      "yPercent": 0.5,
+      "mqttTopic": "v/e/locked",
+      "iconForTrue": "e897",
+      "iconForFalse": "e898",
+      "iconForNull": "e63f"
+    }
+  ],
+  "hood": {
+    "xPercent": 0.5,
+    "yPercent": 0.25,
+    "isFullSize": false
+  },
+  "chargePort": {
+    "xPercent": 0.15,
+    "yPercent": 0.6,
+    "widthPercent": 0.1,
+    "heightPercent": 0.1,
+    "isFullSize": false
+  },
+  "doorFL": {
+    "xPercent": 0.25,
+    "yPercent": 0.45,
+    "activeStateImagePath": "overlay_ld.png",
+    "isFullSize": true
+  },
+  "doorFR": {
+    "xPercent": 0.75,
+    "yPercent": 0.45,
+    "activeStateImagePath": "overlay_rd.png",
+    "isFullSize": true
+  },
+  "doorRL": {
+    "xPercent": 0.25,
+    "yPercent": 0.65,
+    "activeStateImagePath": "overlay_rld.png",
+    "isFullSize": true
+  },
+  "doorRR": {
+    "xPercent": 0.75,
+    "yPercent": 0.65,
+    "activeStateImagePath": "overlay_rrd.png",
+    "isFullSize": true
+  }
+}

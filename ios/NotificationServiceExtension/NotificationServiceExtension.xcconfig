@@ -1,0 +1,4 @@
+// Gives the extension the app's version (FLUTTER_BUILD_NAME / FLUTTER_BUILD_NUMBER): App Store
+// Connect rejects an embedded bundle whose CFBundleShortVersionString / CFBundleVersion differ.
+// Every `flutter build` rewrites Generated.xcconfig.
+#include "../Flutter/Generated.xcconfig"

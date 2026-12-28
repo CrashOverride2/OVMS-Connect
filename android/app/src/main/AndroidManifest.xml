@@ -1,0 +1,177 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application
+        android:label="OVMS Connect"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme"
+                />
+
+            <!-- The app handles its links itself (app_links and the shortcut channel). Flutter's
+                 own handler, on by default, would also push the link as a route name and log it,
+                 PIN included. -->
+            <meta-data
+                android:name="flutter_deeplinking_enabled"
+                android:value="false"
+                />
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+
+            <!-- Widget taps. Their PendingIntents name MainActivity explicitly (OVMSWidgetProvider),
+                 so not BROWSABLE: a web page must not open ovms:// links. The app only switches to a
+                 saved vehicle. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="ovms"/>
+            </intent-filter>
+
+            <!-- Deep links for shortcuts and automations. No autoVerify: only http(s) App Links can be
+                 verified, never a custom scheme. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="ovmsconnect" android:host="execute"/>
+            </intent-filter>
+        </activity>
+
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
+
+        <!-- The channel FCM uses for a notification-block push while the app is in the background (the
+             server names none). Otherwise FCM creates its own "Misc" channel at default importance,
+             without heads-up. Created by `_androidChannel` in notification_service.dart. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="high_importance_channel" />
+
+        <!-- Widget configuration activity -->
+        <activity
+            android:name=".OVMSWidgetConfigActivity"
+            android:exported="true"
+            android:theme="@style/WidgetConfigTheme">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!-- Small/medium widget provider -->
+        <receiver
+            android:name=".OVMSWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.appwidget.action.APPWIDGET_DELETED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+
+        <!-- 4×1 strip widget: a provider of its own so the picker lists it; rendered by
+             OVMSWidgetProvider. -->
+        <receiver
+            android:name=".OVMSStripWidgetProvider"
+            android:label="@string/widget_strip_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.appwidget.action.APPWIDGET_DELETED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_strip" />
+        </receiver>
+
+        <!-- 1×1 mini widget: likewise its own picker entry, rendered by OVMSWidgetProvider. -->
+        <receiver
+            android:name=".OVMSMiniWidgetProvider"
+            android:label="@string/widget_mini_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.appwidget.action.APPWIDGET_DELETED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_mini" />
+        </receiver>
+
+        <!-- UnifiedPush: our subclass replaces the plugin's service, which starts no headless engine once
+             any engine has existed in the process, losing pushes after the activity is gone
+             (OvmsUnifiedPushService.kt). The connector finds the service by its action, so the plugin's
+             declaration must be removed. -->
+        <service android:name="org.unifiedpush.flutter.connector.UnifiedPushService"
+            tools:node="remove" />
+        <service android:name=".OvmsUnifiedPushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="org.unifiedpush.android.connector.PUSH_EVENT"/>
+            </intent-filter>
+        </service>
+
+        <!-- geolocator_android (5.1+) declares a foreground location service. The map takes fixes in the
+             foreground only (no foregroundNotificationConfig, map_feature_controller.dart), so its
+             location type and permission go: Play would demand a FOREGROUND_SERVICE_LOCATION declaration
+             with a video.
+             Never remove the service itself: the plugin binds it on attach, and while it is unbound
+             StreamHandlerImpl.onListen returns silently, so getPositionStream never delivers a fix. -->
+        <service android:name="com.baseflow.geolocator.GeolocatorLocationService"
+            tools:remove="android:foregroundServiceType" />
+    </application>
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Declared by geolocator_android for the service location type removed above. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"
+        tools:node="remove" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Held for a few seconds while a headless engine boots to show a UnifiedPush message
+         (UnifiedPushEngines.holdForDelivery). The connector declares it too. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <!-- Android 17 (API 37) Local Network Protection: without this runtime permission the system
+         SILENTLY DROPS every packet to a local address, so the direct connection to the module
+         (192.168.4.1 on its AP, or its home network address) times out although DHCP, handled by the
+         system, succeeds. Older releases ignore the declaration. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- UnifiedPush: query the installed distributors. -->
+        <intent>
+            <action android:name="org.unifiedpush.android.distributor.REGISTER"/>
+        </intent>
+    </queries>
+</manifest>
